@@ -8,15 +8,15 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-import heroBridal from "@/assets/hero-bridal.jpg";
-import bridal2 from "@/assets/bridal-2.jpg";
-import arabic1 from "@/assets/arabic-1.jpg";
-import engagement1 from "@/assets/engagement-1.jpg";
-import babyshower1 from "@/assets/babyshower-1.jpg";
-import festival1 from "@/assets/festival-1.jpg";
-import haldi1 from "@/assets/haldi-1.jpg";
-import birthday1 from "@/assets/birthday-1.jpg";
-import group1 from "@/assets/group-1.jpg";
+import m1 from "@/assets/m1.png";
+import m2 from "@/assets/m2.png";
+import m3 from "@/assets/m3.png";
+import m4 from "@/assets/m4.png";
+import m5 from "@/assets/m5.png";
+import m6 from "@/assets/m6.png";
+import m7 from "@/assets/m7.png";
+import heroEditorialTeal from "@/assets/hero-editorial-teal.jpg";
+import ctaEditorialIndigo from "@/assets/cta-editorial-indigo.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -65,8 +65,8 @@ const SERVICES: Service[] = [
       "Traditional patterns",
       "Custom references",
     ],
-    img: heroBridal,
-    alt: "Bridal mehndi design on a bride's hands with gold bangles",
+    img: m2,
+    alt: "Bridal mehndi design by Punam Mehandi Art's",
     primaryCta: "Get Bridal Quote",
     waMessage:
       "Hello Punam Mehandi Art's, I would like a quote for bridal mehndi.",
@@ -82,8 +82,8 @@ const SERVICES: Service[] = [
       "Flowing Arabic patterns",
       "Quick yet beautiful designs",
     ],
-    img: arabic1,
-    alt: "Arabic mehndi floral design on the back of a hand",
+    img: m6,
+    alt: "Modern Arabic mehndi floral design by Punam Mehandi Art's",
     primaryCta: "Book Arabic Mehndi",
     waMessage: "Hello Punam Mehandi Art's, I would like to book Arabic mehndi.",
   },
@@ -98,8 +98,8 @@ const SERVICES: Service[] = [
       "Minimal or detailed options",
       "Personalized initials",
     ],
-    img: engagement1,
-    alt: "Engagement mehndi design on a hand wearing a diamond ring",
+    img: m3,
+    alt: "Engagement mehndi design by Punam Mehandi Art's",
     primaryCta: "Book Engagement Mehndi",
     waMessage: "Hello Punam Mehandi Art's, I would like to book engagement mehndi.",
   },
@@ -114,8 +114,8 @@ const SERVICES: Service[] = [
       "Cute baby motifs",
       "Personalized designs",
     ],
-    img: babyshower1,
-    alt: "Baby shower mehndi with motherhood motifs",
+    img: m5,
+    alt: "Baby shower mehndi with delicate motifs by Punam Mehandi Art's",
     primaryCta: "Book Baby Shower Mehndi",
     waMessage: "Hello Punam Mehandi Art's, I would like to book baby shower mehndi.",
   },
@@ -132,8 +132,8 @@ const SERVICES: Service[] = [
       "Navratri",
       "Other Festivals",
     ],
-    img: festival1,
-    alt: "Festival mehndi on hands holding a brass diya",
+    img: m7,
+    alt: "Festival mehndi design by Punam Mehandi Art's",
     primaryCta: "Get Quote",
     waMessage: "Hello Punam Mehandi Art's, I would like a quote for festival mehndi.",
   },
@@ -142,8 +142,8 @@ const SERVICES: Service[] = [
     title: "Haldi & Wedding Functions",
     desc: "Mehndi for everyone in the wedding party, planned around your function timings so no one is left waiting on the big days.",
     features: ["Bride", "Sisters", "Bridesmaids", "Family", "Guests"],
-    img: haldi1,
-    alt: "Bride with mehndi at a haldi ceremony",
+    img: m4,
+    alt: "Haldi ceremony mehndi design by Punam Mehandi Art's",
     primaryCta: "Get Quote",
     waMessage:
       "Hello Punam Mehandi Art's, I would like a quote for haldi and wedding function mehndi.",
@@ -158,8 +158,8 @@ const SERVICES: Service[] = [
       "Suitable for all ages",
       "Quick sittings",
     ],
-    img: birthday1,
-    alt: "Delicate mehndi design for a birthday celebration",
+    img: m1,
+    alt: "Delicate family celebration mehndi design by Punam Mehandi Art's",
     primaryCta: "Get Quote",
     waMessage:
       "Hello Punam Mehandi Art's, I would like a quote for birthday / family function mehndi.",
@@ -175,8 +175,8 @@ const SERVICES: Service[] = [
       "Corporate functions",
       "Family gatherings",
     ],
-    img: group1,
-    alt: "Group of guests showing their mehndi designs",
+    img: m2,
+    alt: "Group event mehndi designs by Punam Mehandi Art's",
     primaryCta: "Request Group Quote",
     waMessage: "Hello Punam Mehandi Art's, I would like a group / event mehndi quote.",
   },
@@ -189,8 +189,8 @@ function Services() {
         eyebrow="Services"
         title="Mehndi for Every Beautiful Moment"
         subtitle="Explore our services and find the perfect mehndi style for your celebration."
-        image={bridal2}
-        imageAlt="Detailed bridal mehndi design on hands and forearms"
+        image={heroEditorialTeal}
+        imageAlt="Detailed royal bridal mehndi design by Punam Mehandi Art's"
       />
 
       <section className="motif-bg bg-background pt-16 pb-4 md:pt-24">
@@ -207,10 +207,13 @@ function Services() {
         <section
           key={s.id}
           id={s.id}
-          className={cn("section-y", i % 2 === 0 ? "bg-background" : "bg-ivory")}
+          className={cn("section-y overflow-x-hidden", i % 2 === 0 ? "bg-background" : "bg-ivory")}
         >
-          <div className="container-luxe grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal className={cn(i % 2 === 1 && "lg:order-2")}>
+          <Reveal
+            direction={i % 2 === 0 ? "left" : "right"}
+            className="container-luxe grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
+          >
+            <div className={cn(i % 2 === 1 && "lg:order-2")}>
               <div className="zoom-media overflow-hidden rounded-lg border border-accent/25">
                 <img
                   src={s.img}
@@ -219,9 +222,9 @@ function Services() {
                   className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
                 />
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={100} className={cn(i % 2 === 1 && "lg:order-1")}>
+            <div className={cn(i % 2 === 1 && "lg:order-1")}>
               <span className="eyebrow">{`0${i + 1}`}</span>
               <h2 className="mt-4 text-3xl leading-tight text-primary sm:text-4xl md:text-5xl">
                 {s.title}
@@ -256,19 +259,28 @@ function Services() {
                   </a>
                 </Button>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </section>
       ))}
 
-      <section className="section-y bg-wine-deep">
+      <section className="relative isolate overflow-hidden section-y mb-10 sm:mb-16 md:mb-20">
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-neutral-950">
+          <img
+            src={ctaEditorialIndigo}
+            alt="Punam Mehandi Art's indigo silk bridal mehndi"
+            loading="lazy"
+            className="hero-kenburns size-full object-cover object-center"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/50 to-neutral-950/85" />
         <div className="container-luxe text-center">
           <Reveal className="mx-auto max-w-2xl">
             <span className="eyebrow eyebrow-center">Ready when you are</span>
             <h2 className="mt-5 text-3xl leading-tight text-ivory sm:text-4xl md:text-5xl">
               Tell Us About Your Celebration
             </h2>
-            <p className="mt-4 text-sm text-ivory/70">
+            <p className="mt-4 text-sm text-ivory/80">
               Share your date and occasion, and we'll send across the right quote.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">

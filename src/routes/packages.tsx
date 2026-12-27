@@ -8,7 +8,8 @@ import { PackageCard } from "@/components/PackageCard";
 import { PACKAGES } from "@/lib/content";
 import { waLink } from "@/lib/site";
 
-import feet1 from "@/assets/feet-1.jpg";
+import heroEditorialSage from "@/assets/hero-editorial-sage.jpg";
+import heroEditorialTeal from "@/assets/hero-editorial-teal.jpg";
 
 export const Route = createFileRoute("/packages")({
   head: () => ({
@@ -36,8 +37,8 @@ function Packages() {
         eyebrow="Packages"
         title="Packages Designed Around Your Celebration"
         subtitle="Choose a starting package or contact us for a personalized quote."
-        image={feet1}
-        imageAlt="Bridal mehndi design on a bride's feet"
+        image={heroEditorialSage}
+        imageAlt="Bridal mehndi package design by Punam Mehandi Art's"
       />
 
       <section className="motif-bg section-y bg-background">
@@ -62,14 +63,23 @@ function Packages() {
         </div>
       </section>
 
-      <section className="section-y bg-wine-deep">
+      <section className="relative isolate overflow-hidden section-y mb-10 sm:mb-16 md:mb-20">
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-neutral-950">
+          <img
+            src={heroEditorialTeal}
+            alt="Punam Mehandi Art's slate teal bridal mehndi"
+            loading="lazy"
+            className="hero-kenburns size-full object-cover object-center"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/50 to-neutral-950/85" />
         <div className="container-luxe text-center">
           <Reveal className="mx-auto max-w-2xl">
             <span className="eyebrow eyebrow-center">Not sure which one?</span>
             <h2 className="mt-5 text-3xl leading-tight text-ivory sm:text-4xl md:text-5xl">
               Get a Quote Made for Your Event
             </h2>
-            <p className="mt-4 text-sm text-ivory/70">
+            <p className="mt-4 text-sm text-ivory/80">
               Share your occasion, date and guest count and we'll suggest the right package.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">

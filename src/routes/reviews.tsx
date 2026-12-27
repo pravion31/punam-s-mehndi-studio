@@ -8,7 +8,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Stars } from "@/components/TestimonialSlider";
 import { TESTIMONIALS } from "@/lib/content";
 
-import family1 from "@/assets/family-1.jpg";
+import pageHeroSlateBlue from "@/assets/page-hero-slate-blue.jpg";
+import heroEditorialSage from "@/assets/hero-editorial-sage.jpg";
 
 export const Route = createFileRoute("/reviews")({
   head: () => ({
@@ -36,8 +37,8 @@ function Reviews() {
         eyebrow="Reviews"
         title="Beautiful Designs. Beautiful Memories."
         subtitle="Kind words from clients who trusted Punam Mehandi Art's for their special moments."
-        image={family1}
-        imageAlt="Two pairs of hands with matching delicate mehndi designs"
+        image={pageHeroSlateBlue}
+        imageAlt="Happy clients showing intricate mehndi designs by Punam Mehandi Art's"
       />
 
       <section className="motif-bg section-y bg-background">
@@ -70,7 +71,16 @@ function Reviews() {
         </div>
       </section>
 
-      <section className="section-y bg-wine-deep">
+      <section className="relative isolate overflow-hidden section-y mb-10 sm:mb-16 md:mb-20">
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-neutral-950">
+          <img
+            src={heroEditorialSage}
+            alt="Punam Mehandi Art's sage organza bridal mehndi"
+            loading="lazy"
+            className="hero-kenburns size-full object-cover object-center"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/50 to-neutral-950/85" />
         <div className="container-luxe text-center">
           <Reveal className="mx-auto max-w-2xl">
             <span className="eyebrow eyebrow-center">Your turn</span>

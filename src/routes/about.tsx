@@ -8,9 +8,10 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Counter } from "@/components/Counter";
 import { BRAND } from "@/lib/site";
 
-import artistImg from "@/assets/artist-applying.jpg";
-import traditional1 from "@/assets/traditional-1.jpg";
-import ctaBg from "@/assets/cta-bg.jpg";
+import m1 from "@/assets/m1.png";
+import m4 from "@/assets/m4.png";
+import ctaEditorialEmerald from "@/assets/cta-editorial-emerald.jpg";
+import pageHeroSlateBlue from "@/assets/page-hero-slate-blue.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -68,8 +69,8 @@ function About() {
         eyebrow="About"
         title="The Artist Behind the Art"
         subtitle="Creating elegant mehndi designs inspired by tradition, creativity and beautiful celebrations."
-        image={artistImg}
-        imageAlt="Mehndi artist applying a detailed henna design"
+        image={pageHeroSlateBlue}
+        imageAlt="Royal bridal mehndi art by Punam Mehandi Art's"
       />
 
       {/* Artist story */}
@@ -78,8 +79,8 @@ function About() {
           <Reveal>
             <div className="zoom-media overflow-hidden rounded-lg border border-accent/25">
               <img
-                src={traditional1}
-                alt="Traditional mehndi design covering hands and forearms"
+                src={m4}
+                alt="Traditional mehndi design by Punam Mehandi Art's"
                 loading="lazy"
                 className="aspect-[4/5] w-full object-cover"
               />
@@ -164,27 +165,29 @@ function About() {
         <div className="container-luxe">
           <SectionHeading eyebrow="Experience" title="A Few Numbers" />
           <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <Counter value={500} label="Happy Clients" />
-            <Counter value={150} label="Bridal Bookings" />
-            <Counter value={200} label="Events Covered" />
+            <Counter value={100} label="Happy Clients" />
+            <Counter value={15} label="Bridal Bookings" />
+            <Counter value={80} label="Events Covered" />
             <Counter value={8} label="Design Styles" />
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative isolate overflow-hidden py-24 md:py-32">
-        <img
-          src={ctaBg}
-          alt="Bride with bridal mehndi in warm candle light"
-          loading="lazy"
-          className="absolute inset-0 -z-20 size-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-wine-deep/88" />
+      <section className="relative isolate overflow-hidden py-24 md:py-32 mb-10 sm:mb-16 md:mb-20">
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-black">
+          <img
+            src={ctaEditorialEmerald}
+            alt="Punam Mehandi Art's candlelit emerald celebration mehndi"
+            loading="lazy"
+            className="hero-kenburns size-full object-cover object-[75%_center] md:object-center"
+          />
+        </div>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/45 to-neutral-950/80" />
         <div className="container-luxe text-center">
           <Reveal className="mx-auto max-w-2xl">
-            <span className="eyebrow eyebrow-center">Let's Talk</span>
-            <h2 className="mt-5 text-3xl leading-tight text-ivory sm:text-4xl md:text-5xl">
+            <span className="eyebrow eyebrow-center text-[#E8BE78]">Let's Talk</span>
+            <h2 className="mt-5 text-3xl leading-tight text-ivory drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] sm:text-4xl md:text-5xl [font-family:'Playfair_Display',var(--font-display),serif]">
               Let's Create Your Mehndi Story
             </h2>
             <Button asChild variant="onDark" size="luxeLg" className="mt-9">

@@ -75,27 +75,47 @@ export function GalleryGrid({
         </Reveal>
       ) : null}
 
-      <div className="columns-2 gap-3 md:columns-3 md:gap-5 lg:columns-4">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
         {filtered.map((item, i) => (
-          <Reveal key={item.id} delay={(i % 4) * 90} className="mb-3 break-inside-avoid md:mb-5">
+          <Reveal key={item.id} delay={(i % 4) * 80} className="h-full">
             <button
               type="button"
               onClick={() => setIndex(i)}
-              className="zoom-media group relative block w-full overflow-hidden rounded-md border border-accent/20 bg-secondary text-left"
+              className="card-luxe zoom-media group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-accent/25 bg-card p-2.5 sm:p-3 text-left transition-all duration-500 hover:-translate-y-1 hover:border-accent hover:shadow-[var(--shadow-lift)]"
             >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                className="block w-full object-cover"
-              />
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-deep/85 via-wine-deep/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-3 p-4 opacity-0 transition-all duration-700 [transition-timing-function:var(--ease-luxe)] group-hover:translate-y-0 group-hover:opacity-100">
-                <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-accent">
-                  {item.category}
+              {/* Image Container with Consistent Aspect Ratio */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-cream/60">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+                />
+                {/* Subtle hover gradient overlay */}
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-deep/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                {/* Category / Featured Pill */}
+                <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1">
+                  <span className="rounded-full border border-accent/40 bg-wine-deep/85 px-2.5 py-0.5 text-[0.52rem] font-bold uppercase tracking-[0.16em] text-[#F3C87A] backdrop-blur-md shadow-xs">
+                    {item.tag || item.category}
+                  </span>
+                </div>
+              </div>
+
+              {/* Card Info Footer */}
+              <div className="flex flex-1 flex-col justify-between gap-1 px-1 pt-3 pb-1">
+                <div className="min-w-0">
+                  <p className="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-accent">
+                    {item.category}
+                  </p>
+                  <h3 className="truncate font-display text-base font-semibold text-primary">
+                    {item.title}
+                  </h3>
+                </div>
+                <span className="text-[0.62rem] font-medium text-muted-foreground/80">
+                  {item.type}
                 </span>
-                <span className="mt-1 block font-display text-lg text-ivory">{item.title}</span>
-              </span>
+              </div>
             </button>
           </Reveal>
         ))}

@@ -1,5 +1,12 @@
+import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Instagram, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Instagram,
+  MessageCircle,
+} from "lucide-react";
 import {
   Award,
   HeartHandshake,
@@ -8,6 +15,7 @@ import {
   Sparkles,
   Wand2,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/Reveal";
@@ -20,22 +28,17 @@ import { PACKAGES } from "@/lib/content";
 import { GALLERY } from "@/lib/gallery-data";
 import { BRAND, INSTAGRAM_URL, waLink } from "@/lib/site";
 
-import heroBridal from "@/assets/hero-bridal.jpg";
-import artistImg from "@/assets/artist-applying.jpg";
-import ctaBg from "@/assets/cta-bg.jpg";
-import arabic1 from "@/assets/arabic-1.jpg";
-import arabic2 from "@/assets/arabic-2.jpg";
-import engagement1 from "@/assets/engagement-1.jpg";
-import babyshower1 from "@/assets/babyshower-1.jpg";
-import haldi1 from "@/assets/haldi-1.jpg";
-import birthday1 from "@/assets/birthday-1.jpg";
-import festival1 from "@/assets/festival-1.jpg";
-import family1 from "@/assets/family-1.jpg";
-import group1 from "@/assets/group-1.jpg";
-import bridal2 from "@/assets/bridal-2.jpg";
-import traditional1 from "@/assets/traditional-1.jpg";
-import minimal1 from "@/assets/minimal-1.jpg";
-import feet1 from "@/assets/feet-1.jpg";
+import m1 from "@/assets/m1.png";
+import m2 from "@/assets/m2.png";
+import m3 from "@/assets/m3.png";
+import m4 from "@/assets/m4.png";
+import m5 from "@/assets/m5.png";
+import m6 from "@/assets/m6.png";
+import m7 from "@/assets/m7.png";
+import heroEditorialEmerald from "@/assets/hero-editorial-emerald.jpg";
+import heroEditorialBrideTeal from "@/assets/hero-editorial-bride-teal.jpg";
+import heroEditorialSage from "@/assets/hero-editorial-sage.jpg";
+import ctaEditorialEmerald from "@/assets/cta-editorial-emerald.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,50 +67,50 @@ const OCCASIONS = [
   {
     title: "Bridal Mehndi",
     desc: "Intricate designs made for your wedding day.",
-    img: heroBridal,
-    alt: "Bridal mehndi on a bride's hands",
+    img: m1,
+    alt: "Royal bridal mehndi on a bride's hands by Punam Mehandi Art's",
   },
   {
     title: "Engagement Mehndi",
     desc: "Elegant patterns for your beautiful beginning.",
-    img: engagement1,
-    alt: "Engagement mehndi with a diamond ring",
+    img: m3,
+    alt: "Engagement mehndi design by Punam Mehandi Art's",
   },
   {
     title: "Baby Shower Mehndi",
     desc: "Motherhood-inspired motifs with a personal touch.",
-    img: babyshower1,
-    alt: "Baby shower mehndi design",
+    img: m5,
+    alt: "Baby shower mehndi design by Punam Mehandi Art's",
   },
   {
     title: "Haldi & Wedding Functions",
     desc: "Fresh designs for every wedding ritual.",
-    img: haldi1,
-    alt: "Bride with mehndi at a haldi ceremony",
+    img: m2,
+    alt: "Haldi and wedding celebration mehndi by Punam Mehandi Art's",
   },
   {
     title: "Birthday Mehndi",
     desc: "Simple, pretty designs for your celebration.",
-    img: birthday1,
-    alt: "Delicate birthday mehndi design",
+    img: m6,
+    alt: "Delicate celebration mehndi design by Punam Mehandi Art's",
   },
   {
     title: "Teej & Festivals",
     desc: "Festive mehndi for Teej, Karwa Chauth and Diwali.",
-    img: festival1,
-    alt: "Festival mehndi with diya and marigolds",
+    img: m7,
+    alt: "Festival mehndi design by Punam Mehandi Art's",
   },
   {
     title: "Family Functions",
     desc: "Coordinated designs for the whole family.",
-    img: family1,
-    alt: "Matching family mehndi designs",
+    img: m4,
+    alt: "Family function mehndi designs by Punam Mehandi Art's",
   },
   {
     title: "Group / Event Mehndi",
     desc: "Guest mehndi managed smoothly at your venue.",
-    img: group1,
-    alt: "Wedding guests showing group mehndi designs",
+    img: m1,
+    alt: "Wedding and event group mehndi by Punam Mehandi Art's",
   },
 ];
 
@@ -196,101 +199,262 @@ const STEPS = [
 ];
 
 const INSTA = [
-  { src: bridal2, alt: "Bridal mehndi with bride motif" },
-  { src: arabic1, alt: "Arabic mehndi floral design" },
-  { src: traditional1, alt: "Traditional paisley mehndi" },
-  { src: minimal1, alt: "Minimal fine-line mehndi" },
-  { src: feet1, alt: "Bridal feet mehndi" },
-  { src: arabic2, alt: "Indo-Arabic mandala mehndi" },
+  { src: m1, alt: "Royal bridal mehndi by Punam Mehandi Art's" },
+  { src: m2, alt: "Intricate bridal forearms mehndi design" },
+  { src: m3, alt: "Engagement ceremony mehndi design" },
+  { src: m4, alt: "Traditional Indian mehndi patterns" },
+  { src: m5, alt: "Baby shower and festive celebration mehndi" },
+  { src: m6, alt: "Modern Arabic and floral mehndi design" },
+];
+
+const HERO_SLIDES = [
+  {
+    src: heroEditorialEmerald,
+    alt: "Intricate bridal mehndi artistry on emerald silk by Punam Mehandi Art's",
+    label: "Emerald Bridal",
+    pos: "md:object-right",
+    mobilePos: "object-[72%_center]",
+  },
+  {
+    src: heroEditorialBrideTeal,
+    alt: "Graceful Indian bride in peacock teal silk showcasing intricate bridal mehndi",
+    label: "Peacock Teal Bride",
+    pos: "md:object-right",
+    mobilePos: "object-[72%_20%]",
+  },
+  {
+    src: heroEditorialSage,
+    alt: "Delicate bridal henna hands with white jasmine on muted sage organza",
+    label: "Sage Editorial",
+    pos: "md:object-right",
+    mobilePos: "object-[72%_center]",
+  },
 ];
 
 function Home() {
-  const featured = GALLERY.slice(0, 10);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches[0]) {
+      setTouchStart(e.touches[0].clientX);
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStart === null || !e.changedTouches[0]) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = touchStart - touchEnd;
+    if (diff > 45) {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    } else if (diff < -45) {
+      setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    }
+    setTouchStart(null);
+  };
+
+  const featured = GALLERY.slice(0, 8);
 
   return (
     <>
       {/* SECTION 1 — HERO */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
-        <div className="absolute inset-0 -z-20 overflow-hidden">
-          <img
-            src={heroBridal}
-            alt="Bride's hands with intricate bridal mehndi on burgundy silk"
-            width={1920}
-            height={1280}
-            className="hero-kenburns size-full object-cover"
-          />
+      <section
+        className="relative isolate flex min-h-screen min-h-[100svh] items-center overflow-hidden bg-neutral-950"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
+        {/* Full-bleed editorial background slider */}
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-neutral-950">
+          {HERO_SLIDES.map((slide, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <div
+                key={slide.src}
+                className={cn(
+                  "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out",
+                  isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0",
+                )}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={1920}
+                  height={1080}
+                  className={cn(
+                    "size-full object-cover transition-transform duration-[7000ms] ease-out",
+                    slide.mobilePos,
+                    slide.pos,
+                    isActive ? "scale-105" : "scale-100",
+                  )}
+                />
+              </div>
+            );
+          })}
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-wine-deep/90 via-wine/75 to-wine-deep/95" />
 
-        <div className="container-luxe py-28 md:py-32">
-          <Reveal className="max-w-3xl">
-            <span className="eyebrow">{BRAND}</span>
-            <h1 className="mt-6 text-4xl leading-[1.05] text-ivory sm:text-5xl md:text-6xl lg:text-7xl">
-              Beautiful Mehndi for Your Most Beautiful Moments
+        {/* Neutral refined scrim — preserves emerald/teal/sage tones while ensuring crisp legibility */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-neutral-950/75 via-neutral-950/35 to-transparent max-md:bg-gradient-to-b max-md:from-neutral-950/65 max-md:via-neutral-950/45 max-md:to-neutral-950/80" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-neutral-950/60 via-transparent to-neutral-950/30" />
+
+        {/* Minimal, high-fashion editorial content */}
+        <div className="container-luxe relative z-10 py-28 sm:py-32">
+          <Reveal className="max-w-xl">
+            <span className="eyebrow text-[0.65rem] tracking-[0.3em] text-ivory/80">
+              {BRAND}
+            </span>
+
+            <h1 className="mt-6 font-display text-5xl font-light leading-[1.06] tracking-tight text-ivory sm:text-6xl lg:text-[4.6rem]">
+              <span className="block">Timeless Mehndi,</span>
+              <span className="mt-1 block italic text-[#EFE5D5]">
+                Artfully Crafted.
+              </span>
             </h1>
-            <p className="mt-4 font-display text-xl italic text-accent md:text-2xl">
-              Where Tradition Meets Elegance
+
+            <p className="mt-6 max-w-md text-sm font-light leading-relaxed tracking-wide text-ivory/80 sm:text-base">
+              Bespoke bridal &amp; celebration henna artistry in Akola.
             </p>
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-ivory/75 md:text-base">
-              From timeless bridal mehndi to elegant designs for engagements, baby showers,
-              festivals and special celebrations, every design is created with detail, creativity
-              and a personal touch.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild variant="onDark" size="luxeLg">
+
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Button
+                asChild
+                variant="ghost"
+                size="luxeLg"
+                className="w-full rounded-sm bg-ivory px-9 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-neutral-950 shadow-none transition-all duration-300 hover:bg-[#EFE5D5] hover:text-neutral-950 hover:-translate-y-0.5 sm:w-auto"
+              >
                 <Link to="/contact">Book Your Date</Link>
               </Button>
-              <Button asChild variant="outlineGold" size="luxeLg">
-                <Link to="/gallery">Explore My Work</Link>
+              <Button
+                asChild
+                variant="ghost"
+                size="luxeLg"
+                className="w-full rounded-sm border border-ivory/40 bg-white/5 px-9 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ivory backdrop-blur-sm transition-all duration-300 hover:border-ivory hover:bg-white/15 hover:text-ivory hover:-translate-y-0.5 sm:w-auto"
+              >
+                <Link to="/gallery">View Gallery</Link>
               </Button>
             </div>
-            <p className="mt-10 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory/55 md:text-xs">
-              Bridal • Engagement • Baby Shower • Arabic • Festivals • Special Events
-            </p>
           </Reveal>
         </div>
 
-        <div className="scroll-hint absolute inset-x-0 bottom-24 flex justify-center text-ivory/60 md:bottom-8">
-          <ChevronDown className="size-6" />
+        {/* Minimal bottom bar: subtle slide counter + slim progress + arrows */}
+        <div className="absolute inset-x-0 bottom-8 z-20 sm:bottom-10">
+          <div className="container-luxe flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <span className="font-sans text-[0.68rem] font-medium tracking-[0.22em] text-ivory/75">
+                {String(currentSlide + 1).padStart(2, "0")}
+                <span className="mx-1.5 text-ivory/35">/</span>
+                {String(HERO_SLIDES.length).padStart(2, "0")}
+              </span>
+              <div className="flex items-center gap-2">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setCurrentSlide(idx)}
+                    aria-label={`Go to slide ${idx + 1}: ${slide.label}`}
+                    className={cn(
+                      "h-px cursor-pointer transition-all duration-500",
+                      idx === currentSlide
+                        ? "w-10 bg-ivory"
+                        : "w-5 bg-ivory/35 hover:bg-ivory/70",
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="hidden items-center gap-2.5 sm:flex">
+              <button
+                type="button"
+                onClick={() =>
+                  setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                }
+                aria-label="Previous slide"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-ivory/25 bg-neutral-950/25 text-ivory/85 backdrop-blur-sm transition-all duration-300 hover:border-ivory/70 hover:bg-neutral-950/50 hover:text-ivory"
+              >
+                <ChevronLeft className="size-4 stroke-[1.5]" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                aria-label="Next slide"
+                className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-ivory/25 bg-neutral-950/25 text-ivory/85 backdrop-blur-sm transition-all duration-300 hover:border-ivory/70 hover:bg-neutral-950/50 hover:text-ivory"
+              >
+                <ChevronRight className="size-4 stroke-[1.5]" />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* SECTION 2 — OCCASIONS */}
-      <section className="motif-bg section-y bg-background">
+      <section className="motif-bg py-10 sm:py-14 md:py-16 bg-background overflow-hidden">
         <div className="container-luxe">
           <SectionHeading
             eyebrow="Occasions"
             title="Mehndi for Every Celebration"
             subtitle="From your wedding day to your most cherished family celebrations, find a design created especially for your moment."
           />
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {OCCASIONS.map((o, i) => (
-              <Reveal key={o.title} delay={(i % 4) * 100}>
-                <Link
-                  to="/services"
-                  className="card-luxe zoom-media group block h-full overflow-hidden"
-                >
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <img
-                      src={o.img}
-                      alt={o.alt}
-                      loading="lazy"
-                      className="size-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-xl text-primary">{o.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.desc}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-accent">
-                      Explore
-                      <ArrowRight className="size-3.5 transition-transform duration-500 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
+
+        {/* Full-width continuous auto-slider */}
+        <Reveal delay={100} className="w-full">
+          <div
+            className="marquee-track-wrapper mt-8 sm:mt-10 w-full overflow-hidden py-3 select-none"
+            aria-label="Mehndi celebrations auto-slider"
+          >
+            <div className="flex w-max animate-marquee-smooth">
+              {[0, 1, 2, 3].map((trackIdx) => (
+                <div
+                  key={trackIdx}
+                  className="flex shrink-0 items-center gap-4 sm:gap-5 pr-4 sm:pr-5"
+                  aria-hidden={trackIdx > 0}
+                >
+                  {OCCASIONS.map((o) => (
+                    <div
+                      key={`${trackIdx}-${o.title}`}
+                      className="w-[210px] sm:w-[230px] md:w-[250px] lg:w-[260px] shrink-0"
+                    >
+                      <Link
+                        to="/services"
+                        className="card-luxe zoom-media group/card flex h-[335px] sm:h-[355px] md:h-[370px] flex-col overflow-hidden rounded-xl border border-accent/25 bg-card transition-all duration-500 hover:border-accent hover:shadow-[var(--shadow-lift)]"
+                      >
+                        <div className="h-[185px] sm:h-[205px] md:h-[215px] w-full overflow-hidden shrink-0 bg-cream/50">
+                          <img
+                            src={o.img}
+                            alt={o.alt}
+                            loading="lazy"
+                            className="size-full object-cover object-center transition-transform duration-700 group-hover/card:scale-105"
+                          />
+                        </div>
+                        <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
+                          <div>
+                            <h3 className="font-display text-base sm:text-lg text-primary font-medium line-clamp-1">
+                              {o.title}
+                            </h3>
+                            <p className="mt-1 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                              {o.desc}
+                            </p>
+                          </div>
+                          <span className="mt-2.5 inline-flex items-center gap-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-accent">
+                            Explore
+                            <ArrowRight className="size-3 transition-transform duration-500 group-hover/card:translate-x-1" />
+                          </span>
+                        </div>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* SECTION 3 — ABOUT PREVIEW */}
@@ -299,8 +463,8 @@ function Home() {
           <Reveal className="relative">
             <div className="zoom-media overflow-hidden rounded-lg border border-accent/25">
               <img
-                src={artistImg}
-                alt="Mehndi artist applying a henna design with a cone"
+                src={m3}
+                alt="Bridal mehndi artist work by Punam Mehandi Art's"
                 loading="lazy"
                 className="aspect-[4/5] w-full object-cover"
               />
@@ -321,9 +485,9 @@ function Home() {
               subtitle="Punam Mehandi Art's brings creativity, patience and traditional artistry together to create beautiful mehndi designs for weddings, engagements, baby showers, festivals and celebrations."
             />
             <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-4">
-              <Counter value={500} label="Happy Clients" />
-              <Counter value={150} label="Bridal Designs" />
-              <Counter value={200} label="Special Events" />
+              <Counter value={100} label="Happy Clients" />
+              <Counter value={15} label="Bridal Bookings" />
+              <Counter value={80} label="Events Covered" />
             </div>
             <Reveal delay={120} className="mt-9">
               <Button asChild variant="luxe" size="luxeLg">
@@ -334,33 +498,20 @@ function Home() {
         </div>
       </section>
 
-      {/* SECTION 4 — SIGNATURE SERVICES */}
-      <section className="section-y bg-background">
-        <div className="container-luxe">
-          <SectionHeading
-            eyebrow="Services"
-            title="Signature Mehndi Services"
-            subtitle="Elegant designs thoughtfully created for every occasion."
-          />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 110}>
-                <article className="card-luxe flex h-full flex-col p-7">
-                  <h3 className="font-display text-2xl text-primary">{s.title}</h3>
-                  <div className="gold-rule my-4 w-14" />
-                  <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                  <p className="mt-6 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                    Starting price
-                  </p>
-                  <p className="font-display text-3xl text-primary">{s.price}</p>
-                  <Button asChild variant="outlineLuxe" size="luxe" className="mt-6 w-full">
-                    <Link to="/contact">{s.cta}</Link>
-                  </Button>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+      {/* SECTION 4 — FULL WIDTH CELEBRATION VIDEO */}
+      <section className="relative w-full overflow-hidden bg-black">
+        <video
+          src="/mehndi-celebration-highlights.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          className="w-full h-[60vh] sm:h-[75vh] md:h-[88vh] lg:h-[92vh] min-h-[460px] sm:min-h-[540px] md:min-h-[640px] lg:min-h-[720px] object-cover block mx-auto"
+          poster={ctaEditorialEmerald}
+        >
+          Your browser does not support the video tag.
+        </video>
       </section>
 
       {/* SECTION 5 — FEATURED GALLERY */}
@@ -439,7 +590,7 @@ function Home() {
             subtitle="Starting prices for the most requested mehndi styles."
           />
           <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[PACKAGES[0], PACKAGES[1], PACKAGES[2], PACKAGES[3]].map((p, i) => (
+            {PACKAGES.slice(0, 4).map((p, i) => (
               <Reveal key={p.name} delay={(i % 4) * 100} className="h-full">
                 <PackageCard pkg={p} />
               </Reveal>
@@ -514,21 +665,25 @@ function Home() {
       </section>
 
       {/* SECTION 11 — FINAL CTA */}
-      <section className="relative isolate overflow-hidden py-24 md:py-32">
-        <img
-          src={ctaBg}
-          alt="Indian bride with full bridal mehndi in warm candle light"
-          loading="lazy"
-          className="absolute inset-0 -z-20 size-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-wine-deep/88" />
+      <section className="relative isolate overflow-hidden py-24 md:py-32 mb-10 sm:mb-16 md:mb-20">
+        {/* Animated Background Image with High Opacity & Vibrance */}
+        <div className="absolute inset-0 -z-20 overflow-hidden bg-black">
+          <img
+            src={ctaEditorialEmerald}
+            alt="Punam Mehandi Art's candlelit emerald celebration mehndi"
+            loading="lazy"
+            className="hero-kenburns size-full object-cover object-[75%_center] md:object-center"
+          />
+        </div>
+        {/* Neutral cinematic gradient so emerald & candlelight tones remain natural */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-neutral-950/75 via-neutral-950/45 to-neutral-950/80" />
         <div className="container-luxe text-center">
           <Reveal className="mx-auto max-w-2xl">
-            <span className="eyebrow eyebrow-center">Book Your Date</span>
-            <h2 className="mt-5 text-3xl leading-tight text-ivory sm:text-4xl md:text-5xl">
+            <span className="eyebrow eyebrow-center text-[#E8BE78]">Book Your Date</span>
+            <h2 className="mt-5 text-3xl leading-tight text-ivory drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] sm:text-4xl md:text-5xl [font-family:'Playfair_Display',var(--font-display),serif]">
               Your Special Day Deserves Special Mehndi
             </h2>
-            <p className="mt-4 text-sm text-ivory/70 md:text-base">
+            <p className="mt-4 text-sm text-ivory/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] md:text-base">
               Let's create something beautiful for your celebration.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">

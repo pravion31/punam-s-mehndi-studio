@@ -28,21 +28,21 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-500 [transition-timing-function:var(--ease-luxe)]",
         scrolled || open
-          ? "border-b border-accent/20 bg-cream/85 backdrop-blur-xl shadow-[0_10px_40px_-30px_oklch(0.312_0.093_5.6/0.6)]"
+          ? "border-b border-accent/20 bg-cream/95 backdrop-blur-xl shadow-[0_10px_40px_-30px_oklch(0.312_0.093_5.6/0.6)]"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="container-luxe flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="container-luxe flex h-16 items-center justify-between gap-3 md:h-20 md:gap-4">
         <Link to="/" className="group flex min-w-0 flex-col leading-none" onClick={() => setOpen(false)}>
           <span
             className={cn(
-              "truncate font-display text-lg tracking-tight transition-colors md:text-2xl",
-              scrolled || open ? "text-primary" : "text-primary",
+              "truncate font-display text-base tracking-tight transition-colors sm:text-lg md:text-2xl",
+              scrolled || open ? "text-primary" : "text-ivory",
             )}
           >
             {BRAND}
           </span>
-          <span className="mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.32em] text-accent">
+          <span className="mt-1 text-[0.52rem] font-semibold uppercase tracking-[0.24em] text-accent sm:text-[0.55rem] sm:tracking-[0.32em]">
             Mehndi Artist · Akola
           </span>
         </Link>
@@ -52,8 +52,11 @@ export function Navbar() {
             <Link
               key={l.to}
               to={l.to}
-              className="relative text-[0.78rem] font-medium uppercase tracking-[0.16em] text-foreground/75 transition-colors hover:text-primary after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-500 hover:after:w-full"
-              activeProps={{ className: "text-primary after:w-full" }}
+              className={cn(
+                "relative text-[0.78rem] font-medium uppercase tracking-[0.16em] transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-500 hover:after:w-full",
+                scrolled || open ? "text-foreground/75 hover:text-primary" : "text-ivory/80 hover:text-ivory",
+              )}
+              activeProps={{ className: scrolled || open ? "text-primary after:w-full" : "text-accent after:w-full" }}
               activeOptions={{ exact: l.to === "/" }}
             >
               {l.label}
@@ -62,7 +65,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="luxe" size="luxe" className="hidden sm:inline-flex">
+          <Button asChild variant={scrolled || open ? "luxe" : "onDark"} size="luxe" className="hidden sm:inline-flex">
             <Link to="/contact">Book Now</Link>
           </Button>
           <button
@@ -70,7 +73,12 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-accent/40 text-primary transition-colors hover:bg-secondary lg:hidden"
+            className={cn(
+              "inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-md border transition-colors lg:hidden",
+              scrolled || open
+                ? "border-accent/40 text-primary hover:bg-secondary"
+                : "border-ivory/35 bg-transparent text-ivory hover:border-ivory hover:text-ivory",
+            )}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

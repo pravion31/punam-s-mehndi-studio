@@ -24,7 +24,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-wine-deep text-ivory/80">
+    <footer className="border-t border-accent/25 bg-wine-deep text-ivory/80">
       <div className="container-luxe grid gap-10 py-14 md:grid-cols-2 md:py-20 lg:grid-cols-4 lg:gap-8">
         <div className="lg:pr-8">
           <p className="font-display text-2xl text-ivory">{BRAND}</p>
@@ -119,7 +119,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-ivory/10">
-        <div className="container-luxe flex flex-col items-center justify-between gap-2 py-6 text-center text-xs text-ivory/50 sm:flex-row sm:text-left">
+        <div className="container-luxe flex flex-col items-center justify-between gap-2 py-6 pb-20 md:pb-6 text-center text-xs text-ivory/50 sm:flex-row sm:text-left">
           <p>
             © {year} {BRAND}. All Rights Reserved.
           </p>

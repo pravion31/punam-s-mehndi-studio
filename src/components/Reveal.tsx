@@ -6,9 +6,16 @@ type RevealProps = {
   className?: string;
   delay?: number;
   as?: ElementType;
+  direction?: "up" | "left" | "right";
 };
 
-export function Reveal({ children, className, delay = 0, as: Tag = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  as: Tag = "div",
+  direction = "up",
+}: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
 
@@ -36,7 +43,13 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
     <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={cn("reveal", shown && "reveal-in", className)}
+      className={cn(
+        "reveal",
+        direction === "left" && "reveal-left",
+        direction === "right" && "reveal-right",
+        shown && "reveal-in",
+        className,
+      )}
     >
       {children}
     </Tag>

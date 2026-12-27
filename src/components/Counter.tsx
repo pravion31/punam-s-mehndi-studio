@@ -37,12 +37,12 @@ export function Counter({ value, suffix = "+", label }: Props) {
   }, [value]);
 
   return (
-    <div ref={ref} className="card-luxe px-5 py-6 text-center">
-      <p className="font-display text-4xl text-primary md:text-5xl">
+    <div ref={ref} className="card-luxe px-2.5 py-4 sm:px-5 sm:py-6 text-center">
+      <p className="font-display text-2xl sm:text-4xl md:text-5xl text-primary">
         {n}
         <span className="text-accent">{suffix}</span>
       </p>
-      <p className="mt-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+      <p className="mt-1.5 sm:mt-2 text-[0.55rem] sm:text-[0.65rem] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-muted-foreground">
         {label}
       </p>
     </div>

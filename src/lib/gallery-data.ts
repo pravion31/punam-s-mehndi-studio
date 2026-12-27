@@ -1,18 +1,17 @@
-import bridal1 from "@/assets/hero-bridal.jpg";
-import bridal2 from "@/assets/bridal-2.jpg";
-import arabic1 from "@/assets/arabic-1.jpg";
-import arabic2 from "@/assets/arabic-2.jpg";
-import engagement1 from "@/assets/engagement-1.jpg";
-import babyshower1 from "@/assets/babyshower-1.jpg";
-import traditional1 from "@/assets/traditional-1.jpg";
-import minimal1 from "@/assets/minimal-1.jpg";
-import festival1 from "@/assets/festival-1.jpg";
+import m1 from "@/assets/m1.png";
+import m3 from "@/assets/m3.png";
+import m4 from "@/assets/m4.png";
+import m5 from "@/assets/m5.png";
+import m6 from "@/assets/m6.png";
+import m7 from "@/assets/m7.png";
+import m8 from "@/assets/m8.png";
+import m9 from "@/assets/m9.png";
+import m10 from "@/assets/m10.png";
+import m11 from "@/assets/m11.png";
+import m12 from "@/assets/m12.png";
 import feet1 from "@/assets/feet-1.jpg";
-import haldi1 from "@/assets/haldi-1.jpg";
-import birthday1 from "@/assets/birthday-1.jpg";
-import group1 from "@/assets/group-1.jpg";
-import family1 from "@/assets/family-1.jpg";
-import artist from "@/assets/artist-applying.jpg";
+
+export type CardAspect = "tall" | "wide" | "square" | "standard";
 
 export type GalleryItem = {
   id: string;
@@ -21,6 +20,8 @@ export type GalleryItem = {
   title: string;
   category: string;
   type: string;
+  aspect?: CardAspect;
+  tag?: string;
 };
 
 export const GALLERY_CATEGORIES = [
@@ -38,146 +39,115 @@ export const GALLERY_CATEGORIES = [
 export const GALLERY: GalleryItem[] = [
   {
     id: "g1",
-    src: bridal1,
-    alt: "Bridal mehndi design on a bride's hands resting on burgundy silk",
-    title: "Royal Bridal Hands",
+    src: m1,
+    alt: "Royal bridal mehndi design by Punam Mehandi Art's",
+    title: "Royal Bridal Signature",
     category: "Bridal",
     type: "Full Bridal Coverage",
+    aspect: "tall",
+    tag: "Featured Bridal",
   },
   {
     id: "g2",
-    src: arabic1,
-    alt: "Bold Arabic mehndi floral design on the back of a hand",
-    title: "Arabic Vine Flow",
-    category: "Arabic",
-    type: "Arabic Style",
+    src: m8,
+    alt: "Intricate bridal palms and forearms by Punam Mehandi Art's",
+    title: "Heritage Bridal Palms",
+    category: "Bridal",
+    type: "Full Hand Bridal",
+    aspect: "standard",
+    tag: "Top Pick",
   },
   {
     id: "g3",
-    src: engagement1,
-    alt: "Engagement mehndi design on a hand wearing a diamond ring",
-    title: "Ring Ceremony Grace",
+    src: m3,
+    alt: "Graceful engagement ceremony mehndi design",
+    title: "Engagement Grace & Ring Glow",
     category: "Engagement",
-    type: "Engagement Design",
+    type: "Engagement Special",
+    aspect: "square",
   },
   {
     id: "g4",
-    src: traditional1,
-    alt: "Traditional Indian mehndi with paisley motifs on hands and forearms",
-    title: "Paisley Heritage",
+    src: m4,
+    alt: "Heritage traditional paisley and floral mehndi pattern",
+    title: "Heritage Paisley Work",
     category: "Traditional",
     type: "Traditional Indian",
+    aspect: "tall",
+    tag: "Traditional",
   },
   {
     id: "g5",
-    src: babyshower1,
-    alt: "Baby shower mehndi with motherhood motifs",
-    title: "Motherhood Motifs",
-    category: "Baby Shower",
-    type: "Baby Shower Special",
+    src: m9,
+    alt: "Special festive and ceremonial mehndi design",
+    title: "Sangeet Celebrations",
+    category: "Festival",
+    type: "Festive Special",
+    aspect: "wide",
   },
   {
     id: "g6",
-    src: minimal1,
-    alt: "Minimal fine-line floral mehndi design on a hand",
-    title: "Fine Line Bloom",
-    category: "Minimal",
-    type: "Minimal Design",
+    src: m5,
+    alt: "Delicate baby shower and festive celebration mehndi",
+    title: "Motherhood & Celebration Bliss",
+    category: "Baby Shower",
+    type: "Baby Shower Special",
+    aspect: "tall",
+    tag: "Special",
   },
   {
     id: "g7",
-    src: festival1,
-    alt: "Festival mehndi on hands holding a brass diya with marigolds",
-    title: "Festival of Lights",
-    category: "Festival",
-    type: "Festive Mehndi",
+    src: m6,
+    alt: "Arabic flowing pattern with bold strokes and floral curves",
+    title: "Modern Arabic Flow",
+    category: "Arabic",
+    type: "Arabic Style",
+    aspect: "square",
   },
   {
     id: "g8",
-    src: feet1,
-    alt: "Bridal mehndi design on a bride's feet with gold anklets",
-    title: "Bridal Feet Artistry",
-    category: "Feet Mehndi",
-    type: "Bridal Feet",
+    src: m10,
+    alt: "Elaborate intricate mandala design by Punam Mehandi Art's",
+    title: "Indo-Arabic Mandala Bloom",
+    category: "Arabic",
+    type: "Indo-Arabic",
+    aspect: "tall",
   },
   {
     id: "g9",
-    src: bridal2,
-    alt: "Detailed bridal mehndi with bride motif on palms and forearms",
-    title: "The Bride Portrait",
-    category: "Bridal",
-    type: "Story Bridal Design",
+    src: m7,
+    alt: "Festive celebration mehndi for Teej, Karwa Chauth and Diwali",
+    title: "Festive Splendour",
+    category: "Festival",
+    type: "Festive Mehndi",
+    aspect: "standard",
   },
   {
     id: "g10",
-    src: arabic2,
-    alt: "Indo-Arabic mandala mehndi design on a hand",
-    title: "Mandala Indo-Arabic",
-    category: "Arabic",
-    type: "Indo-Arabic",
+    src: m11,
+    alt: "Ring ceremony delicate engagement mehndi design",
+    title: "Ring Ceremony Promise",
+    category: "Engagement",
+    type: "Engagement Design",
+    aspect: "tall",
+    tag: "Trending",
   },
   {
     id: "g11",
-    src: haldi1,
-    alt: "Bride at haldi ceremony with mehndi covered hands",
-    title: "Haldi Morning",
-    category: "Traditional",
-    type: "Haldi Function",
+    src: m12,
+    alt: "Delicate minimal and fine line celebration mehndi",
+    title: "Delicate Fine Line Chic",
+    category: "Minimal",
+    type: "Minimal Design",
+    aspect: "square",
   },
   {
     id: "g12",
-    src: family1,
-    alt: "Two pairs of hands with matching delicate mehndi designs",
-    title: "Sisters in Sync",
-    category: "Minimal",
-    type: "Family Function",
-  },
-  {
-    id: "g13",
-    src: birthday1,
-    alt: "Simple elegant mehndi design for a birthday celebration",
-    title: "Birthday Delicate",
-    category: "Minimal",
-    type: "Celebration Design",
-  },
-  {
-    id: "g14",
-    src: group1,
-    alt: "Group of wedding guests showing their mehndi designs together",
-    title: "Guest Mehndi Circle",
-    category: "Festival",
-    type: "Group Booking",
-  },
-  {
-    id: "g15",
-    src: artist,
-    alt: "Mehndi artist applying a henna design with a cone",
-    title: "In the Making",
-    category: "Traditional",
-    type: "Behind the Art",
-  },
-  {
-    id: "g16",
-    src: engagement1,
-    alt: "Elegant engagement mehndi pattern with rose petals",
-    title: "Petal Promise",
-    category: "Engagement",
-    type: "Engagement Design",
-  },
-  {
-    id: "g17",
-    src: babyshower1,
-    alt: "Baby shower mehndi with tiny baby foot motifs",
-    title: "Little Footprints",
-    category: "Baby Shower",
-    type: "Baby Shower Special",
-  },
-  {
-    id: "g18",
     src: feet1,
-    alt: "Traditional mehndi anklet design on feet",
-    title: "Anklet Pattern",
+    alt: "Bridal mehndi design on bride's feet with gold accents",
+    title: "Bridal Feet Artistry",
     category: "Feet Mehndi",
-    type: "Feet Design",
+    type: "Bridal Feet",
+    aspect: "tall",
   },
 ];
