@@ -1,0 +1,1 @@
+var e=`/assets/page-hero-slate-blue-BKfLd4PL.jpg`;export{e as t};

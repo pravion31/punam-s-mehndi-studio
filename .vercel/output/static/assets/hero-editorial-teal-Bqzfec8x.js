@@ -1,0 +1,1 @@
+var e=`/assets/hero-editorial-teal-DNgBK9T5.jpg`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`/assets/cta-editorial-olive-BBvnOZYp.jpg`;export{e as t};
